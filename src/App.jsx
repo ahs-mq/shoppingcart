@@ -4,6 +4,7 @@ import './App.css'
 import Home from './com/Home'
 import Shop from './com/Shop'
 import Cart from './com/Cart'
+import './App.css'
 
 function App() {
 
@@ -13,10 +14,9 @@ function App() {
   useEffect(() => {
     fetch('https://fakestoreapi.com/products')
       .then(response => response.json())
+      //limit to 5 items
       .then(data => setData(data.slice(0, 5)))
   }, [])
-  console.log(data)
-
   //Store items in cart
 
   const [itemsCart, setItemsCart] = useState({})
@@ -72,16 +72,13 @@ function App() {
     })
   }
 
+//Calculate price and quantity
+
 const totalItems = Object.values(itemsCart).reduce((sum, item) => sum + item.quantity, 0);
 
 const totalCost = Object.values(itemsCart).reduce((total, item) => {
   return total + item.product.price * item.quantity;
 }, 0);
-
-  useEffect(() => {
-    console.log('Updated cart:', itemsCart)
-  }, [itemsCart])
-
   return (
     <BrowserRouter>
       <nav>
